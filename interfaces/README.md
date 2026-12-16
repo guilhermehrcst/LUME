@@ -23,7 +23,7 @@ Abra http://127.0.0.1:5173. Para inspecionar o build: `npm run preview` (por pad
 - Hardware: contexto histórico documentado no relatório E2; não se confunde com hardware disponível nesta sessão.
 - Energia, Água e Térmica: sem dado, sem simulação e sem conexão a sensores. O módulo descreve evidências necessárias.
 - Os links de proveniência fixam a revisão de referência (b204b351ebc357c6cbaf43287580c9661a0ab0aa). Atualizar conscientemente o identificador se os dados curados mudarem de revisão. Não há backend, execução de benchmarks ou coleta de telemetria iniciada pela interface.
-- A fotografia editorial do silício é uma imagem ilustrativa original gerada por IA e não retrata infraestrutura real do Lume. Asset: `public/media/silicon.webp`.
+- As imagens editoriais são ilustrativas e não comprovam a propriedade dos equipamentos pelo Lume. Consulte [origem e licenciamento](IMAGE-PROVENANCE.md). O asset anterior `public/media/silicon.webp` (gerado por IA) foi preservado, mas não é mais exibido na home.
 
 ## Estrutura
 

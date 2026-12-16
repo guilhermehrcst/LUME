@@ -30,3 +30,7 @@
 @media (forced-colors: active) {
   .lume-module-icon { forced-color-adjust: none; background-color: ButtonText; }
 }
+
+/* Imagens editoriais da home: proporção intrínseca, sem recorte ou tratamento. */
+.home-main .home-image{display:block;width:100%;height:auto;border-radius:0}
+.home-main .home-image-credit{font-size:12px;color:var(--muted);margin-top:6px}
