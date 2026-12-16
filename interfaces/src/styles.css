@@ -71,8 +71,11 @@
 .home-header,.home-main,.home-footer{
   font-family:"Figtree",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
-.home-header .brand,.home-footer .brand{
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+.home-header .brand-wordmark,.home-footer .brand-wordmark{
+  font-family:"Figtree",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:#242424;
+  font-weight:600;
+  letter-spacing:-.045em;
 }
 
 /* Links editoriais: o título indica interação, sem ícones decorativos. */

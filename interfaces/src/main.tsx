@@ -28,7 +28,7 @@ const pubs=[
   {id:'002',title:'Representações colunares compactas',area:'Memória',desc:'Menor ocupação de memória, com custo de consulta que invalida a hipótese pré-registrada.',path:memoryReport,status:'Hipótese não sustentada'},
   {id:'E2-R1',title:'Replicação em máquinas físicas',area:'Hardware',desc:'Protocolo para replicação em x86-64 e ARM64. Sem resultados físicos publicados na revisão consultada.',path:'docs/experiments/e2-r1-cross-machine-replication.md',status:'Replicação pendente'},
 ];
-function Brand(){return <a href={homePath} className="brand" aria-label="Lume, início"><span className="brand-mark" aria-hidden="true"><i/><i/><i/><i/></span>lume<span className="brand-dot">.</span></a>}
+function Brand({wordmark=false}:{wordmark?:boolean}){return <a href={homePath} className={wordmark?"brand brand-wordmark":"brand"} aria-label="Lume, início">{!wordmark&&<span className="brand-mark" aria-hidden="true"><i/><i/><i/><i/></span>}lume{!wordmark&&<span className="brand-dot">.</span>}</a>}
 function Badge({children,kind='neutral'}:{children:React.ReactNode;kind?:string}){return <span className={'badge '+kind}>{children}</span>}
 function Home(){
  const [menu,setMenu]=useState(false);
@@ -38,7 +38,7 @@ function Home(){
   '002':'Uma codificação sem perdas reduziu a ocupação dos buffers, mas falhou no limite pré-registrado de tempo de varredura. O resultado expõe o compromisso entre espaço e custo de acesso.',
   'E2-R1':'Um protocolo para verificar se as escolhas observadas em ambiente virtual se reproduzem em máquinas físicas x86-64 e ARM64. A coleta física permanece pendente.'
  };
- return <><header className="home-header"><Brand/><button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-controls="home-navigation">Menu</button><nav id="home-navigation" className={menu?'open':''} aria-label="Navegação institucional"><a href="#pesquisa" onClick={()=>setMenu(false)}>Pesquisa</a><a href="#publicacoes" onClick={()=>setMenu(false)}>Publicações</a><a href="#tecnologia" onClick={()=>setMenu(false)}>Tecnologia</a><a href="#sobre" onClick={()=>setMenu(false)}>Sobre</a><a href={sourceUrl('README.md')}>Documentação ↗</a></nav><a className="pill primary" href={consolePath}>Console de pesquisa <span>↗</span></a></header>
+ return <><header className="home-header"><Brand wordmark/><button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-controls="home-navigation">Menu</button><nav id="home-navigation" className={menu?'open':''} aria-label="Navegação institucional"><a href="#pesquisa" onClick={()=>setMenu(false)}>Pesquisa</a><a href="#publicacoes" onClick={()=>setMenu(false)}>Publicações</a><a href="#tecnologia" onClick={()=>setMenu(false)}>Tecnologia</a><a href="#sobre" onClick={()=>setMenu(false)}>Sobre</a><a href={sourceUrl('README.md')}>Documentação ↗</a></nav><a className="pill primary" href={consolePath}>Console de pesquisa <span>↗</span></a></header>
  <main className="home-main">
   <section className="intro">
    <div><h1>O custo real<br className="desktop-break"/> da computação.</h1></div>
@@ -79,7 +79,7 @@ function Home(){
    <div><p>O Lume é um projeto público de pesquisa em sistemas, ainda em fase experimental. Partimos de hipóteses que podem ser refutadas, implementações limitadas e comparações reproduzíveis, registrando o ambiente, os dados e os limites de cada estudo.</p><p>Resultados negativos são publicados junto aos positivos. Não afirmamos ganhos universais de desempenho nem reduções de consumo de recursos sem evidência. O objetivo é construir conhecimento experimental que outros pesquisadores possam examinar e questionar.</p><a className="underlink" href={sourceUrl('docs/benchmark-methodology.md')}>Nossa metodologia ↗</a></div>
   </section>
  </main>
- <footer className="home-footer"><Brand/><div>Projeto de pesquisa · Código Apache 2.0</div><a href="https://github.com/guilhermehrcst/LUME">GitHub ↗</a></footer></>
+ <footer className="home-footer"><Brand wordmark/><div>Projeto de pesquisa · Código Apache 2.0</div><a href="https://github.com/guilhermehrcst/LUME">GitHub ↗</a></footer></>
 }
 function Panel({title,subtitle,children}:{title:string;subtitle?:string;children:React.ReactNode}){return <section className="panel"><div className="panel-heading"><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div>{children}</section>}
 function Missing({id}:{id:string}){const config:Record<string,{title:string;metrics:string[];details:string}>={energy:{title:'Medição de energia',metrics:['Energia (J)','Potência (W)','Energia por operação (J/op)'],details:'É necessária instrumentação com domínio de medição, intervalo, carga de trabalho, método e calibração.'},water:{title:'Recursos hídricos',metrics:['Consumo (L)','Retirada (L)','Intensidade hídrica (L/kWh)'],details:'Consumo e retirada são grandezas distintas. Nenhum valor deve ser inferido de energia sem um modelo documentado.'},thermal:{title:'Caracterização térmica',metrics:['Temperatura (°C)','Potência térmica (W)','Temperatura ambiente (°C)'],details:'O registro precisa identificar sensor, posição, intervalo, hardware e condições ambientais.'}};
