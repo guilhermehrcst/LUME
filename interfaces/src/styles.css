@@ -59,3 +59,18 @@
 @media(max-width:1000px){.home-main .intro{gap:4%;grid-template-columns:1.35fr 1fr}.home-main .editorial-about{margin:55px 0 40px}}
 @media(max-width:730px){.home-main .intro,.home-main .editorial-about{grid-template-columns:minmax(0,1fr);gap:22px}.home-main .editorial-technology{gap:24px}.home-main .editorial-about{margin:44px 0 36px;padding:35px 0 0}.home-main .editorial-publication{padding:18px 0 21px}}
 .home-main .feature-side h3{margin-top:20px}
+
+/* Figtree Variable — Latin, Fontsource 5.3.1, SIL OFL 1.1; license in public/fonts/Figtree-OFL.txt. */
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree-latin-variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+.home-header,.home-main,.home-footer{
+  font-family:"Figtree",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+.home-header .brand,.home-footer .brand{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
