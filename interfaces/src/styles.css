@@ -34,3 +34,28 @@
 /* Imagens editoriais da home: proporção intrínseca, sem recorte ou tratamento. */
 .home-main .home-image{display:block;width:100%;height:auto;border-radius:0}
 .home-main .home-image-credit{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* Refinamento editorial institucional; não altera estilos do console. */
+.home-main .intro{align-items:center;grid-template-columns:1.45fr 1fr;gap:7%}
+.home-main .intro-side p{max-width:520px}
+.home-main .feature-main>p,.home-main .feature-side>p:not(.eyebrow),.home-main .research-copy p{font-size:15px;line-height:1.65}
+.home-main .feature-main>p{max-width:800px}
+.home-main .research-copy h3{gap:12px;align-items:baseline}
+.home-main .home-image-credit a{text-decoration:underline;text-underline-offset:3px}
+.home-main .editorial-publication{padding:21px 0 24px;gap:18px}
+.home-main .editorial-publication .publication-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:12px;color:#715329;line-height:1.4;margin:0 0 10px}
+.home-main .publication-meta span{color:var(--muted);font-size:11px}
+.home-main .editorial-publication h3{font-size:clamp(20px,2vw,26px);font-weight:550;margin-bottom:8px}
+.home-main .editorial-publication p:not(.publication-meta){font-size:14px;line-height:1.65}
+.home-main .editorial-technology{align-items:start;gap:7%}
+.home-main .editorial-technology p:not(.eyebrow){font-size:16px;max-width:600px}
+.home-main .architecture-flow{margin:0;border-top:1px solid var(--line)}
+.home-main .architecture-flow>div{padding:20px 0;border-bottom:1px solid var(--line)}
+.home-main .architecture-flow dt{font-size:clamp(21px,2.1vw,29px);font-weight:500;letter-spacing:-.035em}
+.home-main .architecture-flow dd{margin:7px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
+.home-main .editorial-about{margin:76px 0 56px;padding:44px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:7%}
+.home-main .editorial-about h2{font-size:clamp(36px,4.6vw,64px);font-weight:500;line-height:1.03;letter-spacing:-.055em}
+.home-main .editorial-about p:not(.eyebrow){font-size:16px;color:var(--muted);margin:0 0 20px;line-height:1.7}
+@media(max-width:1000px){.home-main .intro{gap:4%;grid-template-columns:1.35fr 1fr}.home-main .editorial-about{margin:55px 0 40px}}
+@media(max-width:730px){.home-main .intro,.home-main .editorial-about{grid-template-columns:minmax(0,1fr);gap:22px}.home-main .editorial-technology{gap:24px}.home-main .editorial-about{margin:44px 0 36px;padding:35px 0 0}.home-main .editorial-publication{padding:18px 0 21px}}
+.home-main .feature-side h3{margin-top:20px}
