@@ -38,7 +38,7 @@ function Home(){
   '002':'Uma codificação sem perdas reduziu a ocupação dos buffers, mas falhou no limite pré-registrado de tempo de varredura. O resultado expõe o compromisso entre espaço e custo de acesso.',
   'E2-R1':'Um protocolo para verificar se as escolhas observadas em ambiente virtual se reproduzem em máquinas físicas x86-64 e ARM64. A coleta física permanece pendente.'
  };
- return <><header className="home-header"><Brand/><button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu}>Menu</button><nav className={menu?'open':''} aria-label="Navegação institucional"><a href="#pesquisa" onClick={()=>setMenu(false)}>Pesquisa</a><a href="#publicacoes" onClick={()=>setMenu(false)}>Publicações</a><a href="#tecnologia" onClick={()=>setMenu(false)}>Tecnologia</a><a href="#sobre" onClick={()=>setMenu(false)}>Sobre</a><a href={sourceUrl('README.md')}>Documentação ↗</a></nav><a className="pill primary" href={consolePath}>Console de pesquisa <span>↗</span></a></header>
+ return <><header className="home-header"><Brand/><button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-controls="home-navigation">Menu</button><nav id="home-navigation" className={menu?'open':''} aria-label="Navegação institucional"><a href="#pesquisa" onClick={()=>setMenu(false)}>Pesquisa</a><a href="#publicacoes" onClick={()=>setMenu(false)}>Publicações</a><a href="#tecnologia" onClick={()=>setMenu(false)}>Tecnologia</a><a href="#sobre" onClick={()=>setMenu(false)}>Sobre</a><a href={sourceUrl('README.md')}>Documentação ↗</a></nav><a className="pill primary" href={consolePath}>Console de pesquisa <span>↗</span></a></header>
  <main className="home-main">
   <section className="intro">
    <div><h1>O custo real<br className="desktop-break"/> da computação.</h1></div>
@@ -46,7 +46,7 @@ function Home(){
   </section>
   <section className="feature-grid" aria-label="Destaque editorial">
    <a className="feature-main" href={sourceUrl(report)}><img className="home-image" src={homePath+'media/pesquisa-experimental.webp'} alt="Microscópio óptico ao lado de um monitor exibindo estruturas de um circuito" width={1536} height={800} fetchPriority="high" decoding="async"/>
-    <div className="feature-title"><div><h2>Guardar ou recalcular?</h2></div><span className="arrow-large" aria-hidden="true">↗</span></div>
+    <div className="feature-title"><div><h2>Guardar ou recalcular?</h2></div></div>
     <p>Salvar um resultado intermediário evita repetir cálculos, mas exige armazená-lo e lê-lo novamente. Em nosso experimento E2, a escolha mais eficiente variou com o tamanho dos dados no ambiente virtual estudado. Ainda é necessário testar a hipótese em máquinas físicas.</p>
    </a>
    <aside className="feature-side"><img className="home-image" src={homePath+'media/dados-f32.png'} alt="Notação f32[N] em branco sobre fundo preto" width={1672} height={941} decoding="async"/>
@@ -59,12 +59,12 @@ function Home(){
     {title:'Computação',id:'compute',desc:'Investigamos como organizar operações e dependências para evitar trabalho redundante. Comparamos estratégias de execução em CPU, incluindo fusão de operações, reutilização e recálculo.',image:'computacao.webp',alt:'Vista ampliada de um chip com estruturas de circuitos em verde e azul'},
     {title:'Memória',id:'memory',desc:'Estudamos como representar, armazenar e acessar informação com menos bytes, cópias e alocações, considerando também o custo de decodificação e o tempo de acesso.',image:'memoria.webp',alt:'Vista de um chip de memória com blocos retangulares organizados em matriz'},
     {title:'Energia, água e calor',id:'energy',desc:'Uma linha proposta para investigar o custo energético da execução e os recursos associados à refrigeração. Ainda não dispomos de medições validadas de energia, água ou temperatura.',image:'energia-recursos.webp',alt:'Interior de servidor com tubulações de cobre para refrigeração'}
-   ].map(a=><a key={a.id} className="research-card" href={consolePath+'#'+a.id}><img className="home-image" src={homePath+'media/'+a.image} alt={a.alt} width={1536} height={800} loading="lazy" decoding="async"/><div className="research-copy"><h3>{a.title} <span aria-hidden="true">↗</span></h3><p>{a.desc}</p></div></a>)}</div>
+   ].map(a=><a key={a.id} className="research-card" href={consolePath+'#'+a.id}><img className="home-image" src={homePath+'media/'+a.image} alt={a.alt} width={1536} height={800} loading="lazy" decoding="async"/><div className="research-copy"><h3>{a.title}</h3><p>{a.desc}</p></div></a>)}</div>
    <p className="home-image-credit">Fotografias e ilustrações de referência; não documentam instalações ou experimentos do Lume. <a href="https://github.com/guilhermehrcst/LUME/blob/main/interfaces/IMAGE-PROVENANCE.md">Procedência das imagens ↗</a></p>
   </section>
   <section className="section" id="publicacoes">
    <div className="section-head"><h2>Publicações e experimentos</h2></div>
-   <div className="pub-list">{pubs.map(p=><a key={p.id} href={sourceUrl(p.path)} className="pub-row editorial-publication"><div><h3>{p.title}</h3><p className="publication-meta">{p.id} · {p.area} <span>{p.status}</span></p><p>{editorial[p.id]}</p></div><span className="arrow-large" aria-hidden="true">↗</span></a>)}</div>
+   <div className="pub-list">{pubs.map(p=><a key={p.id} href={sourceUrl(p.path)} className="pub-row editorial-publication"><div><h3>{p.title}</h3><p className="publication-meta">{p.id} · {p.area} <span>{p.status}</span></p><p>{editorial[p.id]}</p></div></a>)}</div>
   </section>
   <section className="section technology editorial-technology" id="tecnologia">
    <div><h2>Lume Core</h2><p>O núcleo experimental em C++20 parte de uma representação intermediária tipada e de uma execução em CPU deliberadamente limitada. A separação entre representação, verificação e execução permite testar diferentes estratégias sem alterar a semântica do programa.</p><p>Uma questão orienta essa arquitetura: quantos bytes precisam ser movimentados para produzir uma operação útil e correta?</p><a href={sourceUrl('README.md')} className="underlink">Arquitetura e código-fonte ↗</a></div>
