@@ -54,7 +54,7 @@ function Home(){
    </aside>
   </section>
   <section className="section" id="pesquisa">
-   <div className="section-head"><h2>Linhas de pesquisa</h2><p>Da organização dos dados aos recursos físicos que sustentam a computação.</p></div>
+   <div className="section-head"><h2>Linhas de pesquisa</h2></div>
    <div className="research-grid">{[
     {title:'Computação',id:'compute',desc:'Investigamos como organizar operações e dependências para evitar trabalho redundante. Comparamos estratégias de execução em CPU, incluindo fusão de operações, reutilização e recálculo.',image:'computacao.webp',alt:'Vista ampliada de um chip com estruturas de circuitos em verde e azul'},
     {title:'Memória',id:'memory',desc:'Estudamos como representar, armazenar e acessar informação com menos bytes, cópias e alocações, considerando também o custo de decodificação e o tempo de acesso.',image:'memoria.webp',alt:'Vista de um chip de memória com blocos retangulares organizados em matriz'},
@@ -63,7 +63,7 @@ function Home(){
    <p className="home-image-credit">Fotografias e ilustrações de referência; não documentam instalações ou experimentos do Lume. <a href="https://github.com/guilhermehrcst/LUME/blob/main/interfaces/IMAGE-PROVENANCE.md">Procedência das imagens ↗</a></p>
   </section>
   <section className="section" id="publicacoes">
-   <div className="section-head"><h2>Publicações e experimentos</h2><a href={consolePath+'#experiments'} className="underlink">Consultar o acervo ↗</a></div>
+   <div className="section-head"><h2>Publicações e experimentos</h2></div>
    <div className="pub-list">{pubs.map(p=><a key={p.id} href={sourceUrl(p.path)} className="pub-row editorial-publication"><div><h3>{p.title}</h3><p className="publication-meta">{p.id} · {p.area} <span>{p.status}</span></p><p>{editorial[p.id]}</p></div><span className="arrow-large" aria-hidden="true">↗</span></a>)}</div>
   </section>
   <section className="section technology editorial-technology" id="tecnologia">
