@@ -1,0 +1,124 @@
+{
+  "schema": "lume.en1.v0",
+  "source": "fixture_only",
+  "study_id": "synthetic-example",
+  "host_id": "fixture-host",
+  "session_id": "fixture-session",
+  "workload_id": "i32-chain-example",
+  "build_id": "fixture-build",
+  "git_sha": "0000000000000000000000000000000000000000",
+  "artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "oracle_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "work_units": 1000,
+  "domain_path": "/fixture/package",
+  "domain_name": "fixture-package",
+  "regime": "fixture-warm",
+  "qualification_ref": "not qualified: synthetic",
+  "upper_power_uw": 100000000,
+  "plan": [
+    "AB",
+    "BA"
+  ],
+  "runs": [
+    {
+      "pair": 1,
+      "arm": "A",
+      "status": "ok",
+      "work_units": 1000,
+      "result_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "work_start_ns": 201,
+      "work_end_ns": 10000001,
+      "before": {
+        "path": "/fixture/package",
+        "name": "fixture-package",
+        "range_uj": 1000000000,
+        "counter_uj": 1000,
+        "read_start_ns": 1,
+        "read_end_ns": 101
+      },
+      "after": {
+        "path": "/fixture/package",
+        "name": "fixture-package",
+        "range_uj": 1000000000,
+        "counter_uj": 101000,
+        "read_start_ns": 10000101,
+        "read_end_ns": 10000201
+      }
+    },
+    {
+      "pair": 1,
+      "arm": "B",
+      "status": "ok",
+      "work_units": 1000,
+      "result_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "work_start_ns": 100000201,
+      "work_end_ns": 110000001,
+      "before": {
+        "path": "/fixture/package",
+        "name": "fixture-package",
+        "range_uj": 1000000000,
+        "counter_uj": 102000,
+        "read_start_ns": 100000001,
+        "read_end_ns": 100000101
+      },
+      "after": {
+        "path": "/fixture/package",
+        "name": "fixture-package",
+        "range_uj": 1000000000,
+        "counter_uj": 182000,
+        "read_start_ns": 110000101,
+        "read_end_ns": 110000201
+      }
+    },
+    {
+      "pair": 2,
+      "arm": "B",
+      "status": "ok",
+      "work_units": 1000,
+      "result_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "work_start_ns": 200000201,
+      "work_end_ns": 210000001,
+      "before": {
+        "path": "/fixture/package",
+        "name": "fixture-package",
+        "range_uj": 1000000000,
+        "counter_uj": 183000,
+        "read_start_ns": 200000001,
+        "read_end_ns": 200000101
+      },
+      "after": {
+        "path": "/fixture/package",
+        "name": "fixture-package",
+        "range_uj": 1000000000,
+        "counter_uj": 263000,
+        "read_start_ns": 210000101,
+        "read_end_ns": 210000201
+      }
+    },
+    {
+      "pair": 2,
+      "arm": "A",
+      "status": "ok",
+      "work_units": 1000,
+      "result_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "work_start_ns": 300000201,
+      "work_end_ns": 310000001,
+      "before": {
+        "path": "/fixture/package",
+        "name": "fixture-package",
+        "range_uj": 1000000000,
+        "counter_uj": 264000,
+        "read_start_ns": 300000001,
+        "read_end_ns": 300000101
+      },
+      "after": {
+        "path": "/fixture/package",
+        "name": "fixture-package",
+        "range_uj": 1000000000,
+        "counter_uj": 364000,
+        "read_start_ns": 310000101,
+        "read_end_ns": 310000201
+      }
+    }
+  ]
+}
