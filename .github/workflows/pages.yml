@@ -1,8 +1,16 @@
 name: Lume Research Interfaces — Pages
 
-# Deliberately manual until automatic publication is approved.
+# Publish only changes relevant to the static research interfaces.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'interfaces/**'
+      - '.github/workflows/pages.yml'
+      - 'docs/experiments/e2-results/gcc_main/derived/cells.csv'
+      - 'docs/experiments/e2-results/clang_main/derived/cells.csv'
+      - 'experiments/002-columnar-encodings/results/gcc_rows1000000_seed42_run1.txt'
 
 permissions:
   contents: read
@@ -23,6 +31,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -35,6 +44,14 @@ jobs:
       - name: Install dependencies
         working-directory: interfaces
         run: npm ci
+      - name: Verify evidence provenance
+        working-directory: interfaces
+        run: |
+          snapshot="$(node --experimental-strip-types --input-type=module -e "import { SNAPSHOT } from './src/evidence.ts'; process.stdout.write(SNAPSHOT)")"
+          git -C .. diff --exit-code "$snapshot" HEAD -- \
+            docs/experiments/e2-results/gcc_main/derived/cells.csv \
+            docs/experiments/e2-results/clang_main/derived/cells.csv \
+            experiments/002-columnar-encodings/results/gcc_rows1000000_seed42_run1.txt
       - name: Test evidence validators
         working-directory: interfaces
         run: npm test
