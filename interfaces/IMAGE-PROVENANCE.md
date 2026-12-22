@@ -8,6 +8,7 @@ As imagens representam temas de pesquisa, não são registros dos experimentos o
 | Computação | `computacao.webp` | IMG_0076.webp | 1536 × 800 | Fornecido pelo usuário; fonte original e licença pendentes |
 | Pesquisa experimental (destaque E2) | `pesquisa-experimental.webp` | IMG_0077.webp | 1536 × 800 | Fornecido pelo usuário; fonte original e licença pendentes |
 | Memória | `memoria.webp` | IMG_0078.webp | 1536 × 800 | Fornecido pelo usuário; fonte original e licença pendentes |
+| Água | `agua-refrigeracao.webp` | — | 1536 × 768 | Imagem editorial gerada por IA. Representa infraestrutura de refrigeração. |
 | Dados (Fundamentos) | `dados-f32.png` | 208F3FCB-D1DD-4A1E-A22A-BE7EB151D106.png | 1672 × 941 | Arte de notação matemática gerada por IA nesta conversa e fornecida pelo usuário; não é resultado experimental |
 
-Os arquivos são cópias integrais dos anexos (nomes locais incluem o sufixo de duplicata `(1)`), sem redimensionamento, filtros, recorte ou recompressão. A home usa dimensões intrínsecas, carregamento preguiçoso nas imagens abaixo do destaque e prioridade alta para a imagem principal. 
+Os arquivos fornecidos pelo usuário são cópias integrais dos anexos (nomes locais incluem o sufixo de duplicata `(1)`), sem redimensionamento, filtros, recorte ou recompressão. A home usa dimensões intrínsecas, carregamento preguiçoso nas imagens abaixo do destaque e prioridade alta para a imagem principal.

@@ -4,6 +4,7 @@ import {data} from './data';
 import {cellPath,memoryPath,sourceUrl,SNAPSHOT,type Compiler,type Cell} from './evidence';
 import {ModuleIcon, type ModuleIconName} from './icons/ModuleIcon';
 import './styles.css';
+import './home.css';
 
 const homePath = import.meta.env.BASE_URL;
 const consolePath = homePath + 'console/';
@@ -30,56 +31,91 @@ const pubs=[
 ];
 function Brand({wordmark=false}:{wordmark?:boolean}){return <a href={homePath} className={wordmark?"brand brand-wordmark":"brand"} aria-label="Lume, início">{!wordmark&&<span className="brand-mark" aria-hidden="true"><i/><i/><i/><i/></span>}lume{!wordmark&&<span className="brand-dot">.</span>}</a>}
 function Badge({children,kind='neutral'}:{children:React.ReactNode;kind?:string}){return <span className={'badge '+kind}>{children}</span>}
+const imageCredits = 'https://github.com/guilhermehrcst/LUME/blob/main/interfaces/IMAGE-PROVENANCE.md';
+
 function Home(){
  const [menu,setMenu]=useState(false);
- const editorial:Record<string,string>={
-  E2:'Em uma máquina virtual, a melhor estratégia mudou com o tamanho dos dados, mesmo mantendo o tipo e o número de consumidores. A replicação em hardware físico continua necessária.',
-  M7:'A fusão de duas somas elegíveis elimina a escrita e a leitura de um resultado intermediário, mantendo a semântica e a contagem de alocações.',
-  '002':'Uma codificação sem perdas reduziu a ocupação dos buffers, mas falhou no limite pré-registrado de tempo de varredura. O resultado expõe o compromisso entre espaço e custo de acesso.',
-  'E2-R1':'Um protocolo para verificar se as escolhas observadas em ambiente virtual se reproduzem em máquinas físicas x86-64 e ARM64. A coleta física permanece pendente.'
- };
- return <><header className="home-header"><Brand wordmark/><button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-controls="home-navigation">Menu</button><nav id="home-navigation" className={menu?'open':''} aria-label="Navegação institucional"><a href="#pesquisa" onClick={()=>setMenu(false)}>Pesquisa</a><a href="#publicacoes" onClick={()=>setMenu(false)}>Publicações</a><a href="#tecnologia" onClick={()=>setMenu(false)}>Tecnologia</a><a href="#sobre" onClick={()=>setMenu(false)}>Sobre</a><a href={sourceUrl('README.md')}>Documentação ↗</a></nav><a className="pill primary" href={consolePath}>Console de pesquisa <span>↗</span></a></header>
- <main className="home-main">
-  <section className="intro">
-   <div><h1>O custo real<br className="desktop-break"/> da computação.</h1></div>
-   <div className="intro-side"><p>O Lume investiga quanto trabalho, memória e movimentação de dados são necessários para produzir um resultado correto. Queremos compreender onde está o desperdício computacional e como reduzi-lo, sem presumir ganhos antes de medi-los.</p><a className="underlink" href="#pesquisa">Explore nossa pesquisa <span aria-hidden="true">↓</span></a></div>
-  </section>
-  <section className="feature-grid" aria-label="Destaque editorial">
-   <a className="feature-main" href={sourceUrl(report)}><img className="home-image" src={homePath+'media/pesquisa-experimental.webp'} alt="Microscópio óptico ao lado de um monitor exibindo estruturas de um circuito" width={1536} height={800} fetchPriority="high" decoding="async"/>
-    <div className="feature-title"><div><h2>Guardar ou recalcular?</h2></div></div>
-    <p>Salvar um resultado intermediário evita repetir cálculos, mas exige armazená-lo e lê-lo novamente. Em nosso experimento E2, a escolha mais eficiente variou com o tamanho dos dados no ambiente virtual estudado. Ainda é necessário testar a hipótese em máquinas físicas.</p>
-   </a>
-   <aside className="feature-side"><img className="home-image" src={homePath+'media/dados-f32.png'} alt="Notação f32[N] em branco sobre fundo preto" width={1672} height={941} decoding="async"/>
-    <h3>A forma dos dados importa.</h3><p>Um programa não é apenas uma sequência de operações. Tipos, dimensões e dependências determinam o que pode ser armazenado, reutilizado ou recalculado. O núcleo do Lume torna essas informações explícitas para investigar o custo de execução.</p><a className="underlink" href="#tecnologia">Conheça a arquitetura ↗</a>
-   </aside>
-  </section>
-  <section className="section" id="pesquisa">
-   <div className="section-head"><h2>Linhas de pesquisa</h2></div>
-   <div className="research-grid">{[
-    {title:'Computação',id:'compute',desc:'Investigamos como organizar operações e dependências para evitar trabalho redundante. Comparamos estratégias de execução em CPU, incluindo fusão de operações, reutilização e recálculo.',image:'computacao.webp',alt:'Vista ampliada de um chip com estruturas de circuitos em verde e azul'},
-    {title:'Memória',id:'memory',desc:'Estudamos como representar, armazenar e acessar informação com menos bytes, cópias e alocações, considerando também o custo de decodificação e o tempo de acesso.',image:'memoria.webp',alt:'Vista de um chip de memória com blocos retangulares organizados em matriz'},
-    {title:'Energia, água e calor',id:'energy',desc:'Uma linha proposta para investigar o custo energético da execução e os recursos associados à refrigeração. Ainda não dispomos de medições validadas de energia, água ou temperatura.',image:'energia-recursos.webp',alt:'Interior de servidor com tubulações de cobre para refrigeração'}
-   ].map(a=><a key={a.id} className="research-card" href={consolePath+'#'+a.id}><img className="home-image" src={homePath+'media/'+a.image} alt={a.alt} width={1536} height={800} loading="lazy" decoding="async"/><div className="research-copy"><h3>{a.title}</h3><p>{a.desc}</p></div></a>)}</div>
-   <p className="home-image-credit">Fotografias e ilustrações de referência; não documentam instalações ou experimentos do Lume. <a href="https://github.com/guilhermehrcst/LUME/blob/main/interfaces/IMAGE-PROVENANCE.md">Procedência das imagens ↗</a></p>
-  </section>
-  <section className="section" id="publicacoes">
-   <div className="section-head"><h2>Publicações e experimentos</h2></div>
-   <div className="pub-list">{pubs.map(p=><a key={p.id} href={sourceUrl(p.path)} className="pub-row editorial-publication"><div><h3>{p.title}</h3><p className="publication-meta">{p.id} · {p.area} <span>{p.status}</span></p><p>{editorial[p.id]}</p></div></a>)}</div>
-  </section>
-  <section className="section technology editorial-technology" id="tecnologia">
-   <div><h2>Lume Core</h2><p>O núcleo experimental em C++20 parte de uma representação intermediária tipada e de uma execução em CPU deliberadamente limitada. A separação entre representação, verificação e execução permite testar diferentes estratégias sem alterar a semântica do programa.</p><p>Uma questão orienta essa arquitetura: quantos bytes precisam ser movimentados para produzir uma operação útil e correta?</p><a href={sourceUrl('README.md')} className="underlink">Arquitetura e código-fonte ↗</a></div>
-   <dl className="architecture-flow">
-    <div><dt>Representação</dt><dd>Tipos, dimensões e dependências explícitas em uma IR compacta.</dd></div>
-    <div><dt>Verificação</dt><dd>Validação obrigatória antes da execução, com programas verificados imutáveis.</dd></div>
-    <div><dt>Execução</dt><dd>Estratégias em CPU e comparação com referências independentes de correção.</dd></div>
-   </dl>
-  </section>
-  <section id="sobre" className="section editorial-about">
-   <div><h2>Pesquisa aberta.<br/>Resultados verificáveis.</h2></div>
-   <div><p>O Lume é um projeto público de pesquisa em sistemas, ainda em fase experimental. Partimos de hipóteses que podem ser refutadas, implementações limitadas e comparações reproduzíveis, registrando o ambiente, os dados e os limites de cada estudo.</p><p>Resultados negativos são publicados junto aos positivos. Não afirmamos ganhos universais de desempenho nem reduções de consumo de recursos sem evidência. O objetivo é construir conhecimento experimental que outros pesquisadores possam examinar e questionar.</p><a className="underlink" href={sourceUrl('docs/benchmark-methodology.md')}>Nossa metodologia ↗</a></div>
-  </section>
- </main>
- <footer className="home-footer"><Brand wordmark/><div>Projeto de pesquisa · Código Apache 2.0</div><a href="https://github.com/guilhermehrcst/LUME">GitHub ↗</a></footer></>
+ const links = [
+  {label:'Pesquisa', href:'#pesquisa'},
+  {label:'Publicações', href:'#publicacoes'},
+  {label:'Tecnologia', href:'#tecnologia'},
+  {label:'Sobre', href:'#sobre'},
+  {label:'Documentação', href:sourceUrl('README.md')},
+ ];
+ return <>
+  <header className="home-header lume-nav">
+   <Brand wordmark/>
+   <button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-controls="home-navigation">Menu</button>
+   <nav id="home-navigation" className={menu?'open':''} aria-label="Navegação institucional">
+    {links.map(({label,href})=><a key={href} href={href} onClick={()=>setMenu(false)}>{label}</a>)}
+   </nav>
+   <a className="lume-nav-console" href={consolePath}>Console <span aria-hidden="true">↗</span></a>
+  </header>
+  <main className="lume-home">
+   <section className="lume-scene lume-hero" aria-labelledby="mission-title">
+    <img className="lume-scene-image" src={homePath+'media/energia-recursos.webp'} alt="" width={1536} height={800} fetchPriority="high"/>
+    <div className="lume-scene-copy">
+     <h1 id="mission-title">Computação que exige menos recursos</h1>
+     <p>O Lume investiga como reduzir o custo de representar, mover e processar dados, preservando a correção dos resultados.</p>
+     <a className="lume-action" href="#pesquisa">Conheça a pesquisa <span aria-hidden="true">↓</span></a>
+    </div>
+   </section>
+   <section className="lume-scene lume-data" id="tecnologia" aria-labelledby="data-title">
+    <img src={homePath+'media/dados-f32.png'} alt="" width={1672} height={941} loading="lazy" decoding="async"/>
+    <div className="lume-scene-copy">
+     <h2 id="data-title">Armazenar menos, preservar os dados</h2>
+     <p>O Lume Core torna explícitos os tipos, as dimensões e as dependências dos dados para comparar estratégias de execução em CPU.</p>
+     <a className="lume-action" href={sourceUrl('README.md')}>Conheça a arquitetura</a>
+    </div>
+   </section>
+   <section className="lume-scene lume-experiment" id="pesquisa" aria-labelledby="experiment-title">
+    <img className="lume-scene-image" src={homePath+'media/pesquisa-experimental.webp'} alt="" width={1536} height={800} loading="lazy" decoding="async"/>
+    <div className="lume-scene-copy">
+     <h2 id="experiment-title">Experimento 002</h2>
+     <p>A codificação colunar sem perdas reduziu a ocupação de memória. A varredura mais lenta excedeu o limite definido no estudo.</p>
+     <a className="lume-action" href={sourceUrl(memoryReport)}>Ver método e resultados</a>
+    </div>
+    <figure className="lume-layout-example">
+     <figcaption>Os mesmos dados em linhas e em colunas</figcaption>
+     <dl>
+      <div><dt>Por linha</dt><dd><code>42, 8h</code><code>43, 9h</code><code>44, 9h</code></dd></div>
+      <div><dt>Por coluna</dt><dd><code>42, 43, 44</code><code>8h, 9h, 9h</code></dd></div>
+     </dl>
+    </figure>
+   </section>
+   <section className="lume-scene lume-energy" id="energia" aria-labelledby="energy-title">
+    <img className="lume-scene-image" src={homePath+'media/computacao.webp'} alt="" width={1536} height={800} loading="lazy" decoding="async"/>
+    <div className="lume-scene-copy">
+     <h2 id="energy-title">Energia para computar</h2>
+     <p>Quantos joules custa executar a mesma tarefa com diferentes representações dos dados? Queremos medir o custo completo, incluindo codificação e decodificação.</p>
+    </div>
+   </section>
+   <section className="lume-scene lume-water" id="agua" aria-labelledby="water-title">
+    <img className="lume-scene-image" src={homePath+'media/agua-refrigeracao.webp'} alt="" width={1536} height={768} loading="lazy" decoding="async"/>
+    <div className="lume-scene-copy">
+     <h2 id="water-title">Água para resfriar</h2>
+     <p>Quanto de água a refrigeração da infraestrutura consome? Queremos investigar esse uso onde houver medição direta e dados sobre as condições de operação.</p>
+    </div>
+   </section>
+   <div className="lume-research-index">
+    <section id="publicacoes" aria-labelledby="publications-title">
+     <h2 id="publications-title">Publicações</h2>
+     <ul>{pubs.map(p=><li key={p.id}><a href={sourceUrl(p.path)}>{p.title}</a></li>)}</ul>
+    </section>
+    <section id="sobre" aria-labelledby="about-title">
+     <h2 id="about-title">Sobre o Lume</h2>
+     <p>O Lume é um projeto aberto de pesquisa em sistemas. Publicamos o método, os resultados e os limites de cada experimento.</p>
+     <a href={sourceUrl('docs/benchmark-methodology.md')}>Nossa metodologia</a>
+     <a href={imageCredits}>Procedência das imagens</a>
+    </section>
+   </div>
+  </main>
+  <footer className="home-footer lume-footer">
+   <Brand wordmark/>
+   <span>Projeto de pesquisa · Código Apache 2.0</span>
+   <a href="https://github.com/guilhermehrcst/LUME">GitHub</a>
+  </footer>
+ </>
 }
 function Panel({title,subtitle,children}:{title:string;subtitle?:string;children:React.ReactNode}){return <section className="panel"><div className="panel-heading"><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div>{children}</section>}
 function Missing({id}:{id:string}){const config:Record<string,{title:string;metrics:string[];details:string}>={energy:{title:'Medição de energia',metrics:['Energia (J)','Potência (W)','Energia por operação (J/op)'],details:'É necessária instrumentação com domínio de medição, intervalo, carga de trabalho, método e calibração.'},water:{title:'Recursos hídricos',metrics:['Consumo (L)','Retirada (L)','Intensidade hídrica (L/kWh)'],details:'Consumo e retirada são grandezas distintas. Nenhum valor deve ser inferido de energia sem um modelo documentado.'},thermal:{title:'Caracterização térmica',metrics:['Temperatura (°C)','Potência térmica (W)','Temperatura ambiente (°C)'],details:'O registro precisa identificar sensor, posição, intervalo, hardware e condições ambientais.'}};

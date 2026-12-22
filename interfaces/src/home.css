@@ -1,0 +1,340 @@
+.lume-nav,
+.lume-home,
+.lume-footer {
+  --lume-gutter: clamp(1.5rem, 6.25vw, 7rem);
+}
+
+.home-header.lume-nav {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 76px;
+  padding-inline: var(--lume-gutter);
+  background: transparent;
+  backdrop-filter: none;
+  color: #fff;
+}
+
+.lume-nav .brand-wordmark,
+.lume-nav nav,
+.lume-nav .mobile-menu {
+  color: inherit;
+}
+
+.lume-nav nav a,
+.lume-nav .mobile-menu {
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+}
+
+.lume-nav nav a:hover,
+.lume-nav .mobile-menu:hover,
+.lume-nav .mobile-menu[aria-expanded="true"] {
+  background: #ffffff20;
+  color: #fff;
+}
+
+.lume-nav-console,
+.lume-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid #ffffff70;
+  border-radius: .3rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.lume-nav-console:hover,
+.lume-action:hover {
+  background: #fff;
+  color: #161719;
+}
+
+.lume-home {
+  background: #0c0e10;
+  color: #fff;
+  font-family: "Figtree", Arial, sans-serif;
+}
+
+.lume-home [id] {
+  scroll-margin-top: 0;
+}
+
+.lume-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 92vh;
+  min-height: 92svh;
+  padding: clamp(3rem, 10vh, 7rem) var(--lume-gutter);
+  overflow: hidden;
+}
+
+.lume-scene-image,
+.lume-scene:has(.lume-scene-image)::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lume-scene-image {
+  z-index: -2;
+  display: block;
+  object-fit: cover;
+}
+
+.lume-scene:has(.lume-scene-image)::before {
+  z-index: -1;
+  content: "";
+}
+
+.lume-scene-copy {
+  max-width: 39rem;
+}
+
+.lume-scene h1,
+.lume-scene h2 {
+  max-width: 13ch;
+  font-size: clamp(2.65rem, 6vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -.062em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.lume-scene h2 {
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+}
+
+.lume-scene p {
+  max-width: 38ch;
+  margin-block: 1.15rem 1.5rem;
+  color: #edeeef;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.lume-hero {
+  background: #151413;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 9rem;
+}
+
+.lume-hero::before {
+  background: linear-gradient(180deg, #0a0b0cdd, transparent 28%, #08090bab 75%, #08090bee),
+              linear-gradient(90deg, #08090b99, transparent 80%);
+}
+
+.lume-hero .lume-action {
+  border-color: #fff;
+  background: #fff;
+  color: #141517;
+}
+
+.lume-hero .lume-action:hover {
+  background: #dedede;
+}
+
+.lume-data {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 5vw, 6rem);
+  background: #000;
+}
+
+.lume-data img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lume-experiment {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: end;
+  gap: clamp(2rem, 9vw, 10rem);
+  background: #2c1b13;
+}
+
+.lume-experiment::before {
+  background: linear-gradient(0deg, #0e0907ee, #110b0866 70%),
+              linear-gradient(90deg, #0d0908b0, transparent);
+}
+
+.lume-layout-example {
+  margin: 0;
+  padding: 1.3rem;
+  border: 1px solid #ffffff40;
+  border-radius: .5rem;
+  background: #181311ed;
+}
+
+.lume-layout-example figcaption {
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.lume-layout-example dl {
+  display: grid;
+  gap: .7rem;
+  margin: 1rem 0 0;
+}
+
+.lume-layout-example dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .3rem 0 0;
+}
+
+.lume-layout-example dt {
+  color: #ddcec6;
+  font-size: .8rem;
+}
+
+.lume-layout-example code {
+  padding: .23rem .42rem;
+  border: 1px solid #ffffff3a;
+  border-radius: .18rem;
+  background: #ffffff0d;
+  font-size: .85rem;
+}
+
+.lume-energy {
+  background: #071717;
+}
+
+.lume-energy .lume-scene-image {
+  object-position: 60% center;
+}
+
+.lume-energy::before {
+  background: linear-gradient(0deg, #071313ef, #07131318 85%),
+              linear-gradient(90deg, #071313b3, transparent 85%);
+}
+
+.lume-water {
+  justify-items: end;
+  background: #0a1821;
+}
+
+.lume-water .lume-scene-image {
+  object-position: 32% center;
+}
+
+.lume-water::before {
+  background: linear-gradient(0deg, #07131be6, #07131b12 75%),
+              linear-gradient(270deg, #07131bbd, transparent 85%);
+}
+
+.lume-research-index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 8vw, 9rem);
+  padding: clamp(3rem, 7vw, 7rem) var(--lume-gutter);
+  background: #121416;
+}
+
+.lume-research-index h2 {
+  margin-bottom: .8rem;
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+}
+
+.lume-research-index p {
+  max-width: 42ch;
+  margin-bottom: .65rem;
+  color: #d5d7d9;
+}
+
+.lume-research-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lume-research-index a {
+  display: inline-block;
+  padding-block: .45rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.lume-research-index #sobre a {
+  display: table;
+}
+
+.home-footer.lume-footer {
+  padding-inline: var(--lume-gutter);
+  border-color: #ffffff24;
+  background: #121416;
+  color: #d5d7d9;
+}
+
+.lume-footer .brand-wordmark {
+  color: #fff;
+}
+
+@media (max-width: 820px) {
+  .home-header.lume-nav {
+    height: 64px;
+  }
+
+  .lume-nav nav {
+    top: 64px;
+    border: 0;
+    background: #121416;
+  }
+}
+
+@media (max-width: 730px) {
+  .lume-scene {
+    min-height: 85svh;
+  }
+
+  .lume-hero {
+    min-height: 100svh;
+  }
+
+  .lume-hero .lume-scene-image {
+    object-position: 60% center;
+  }
+
+  .lume-water {
+    justify-items: start;
+  }
+
+  .lume-experiment .lume-scene-image {
+    object-position: 35% center;
+  }
+
+  .lume-data,
+  .lume-experiment,
+  .lume-research-index {
+    grid-template-columns: 1fr;
+  }
+
+  .lume-data,
+  .lume-experiment {
+    align-content: center;
+    gap: 1.8rem;
+  }
+
+  .lume-data img {
+    margin-inline: auto;
+    max-width: 26rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.lume-home) {
+    scroll-behavior: auto;
+  }
+}
