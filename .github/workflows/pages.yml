@@ -8,9 +8,8 @@ on:
     paths:
       - 'interfaces/**'
       - '.github/workflows/pages.yml'
-      - 'docs/experiments/e2-results/gcc_main/derived/cells.csv'
-      - 'docs/experiments/e2-results/clang_main/derived/cells.csv'
-      - 'experiments/002-columnar-encodings/results/gcc_rows1000000_seed42_run1.txt'
+      - 'docs/experiments/e2-results/**'
+      - 'experiments/002-columnar-encodings/results/**'
 
 permissions:
   contents: read
@@ -49,9 +48,8 @@ jobs:
         run: |
           snapshot="$(node --experimental-strip-types --input-type=module -e "import { SNAPSHOT } from './src/evidence.ts'; process.stdout.write(SNAPSHOT)")"
           git -C .. diff --exit-code "$snapshot" HEAD -- \
-            docs/experiments/e2-results/gcc_main/derived/cells.csv \
-            docs/experiments/e2-results/clang_main/derived/cells.csv \
-            experiments/002-columnar-encodings/results/gcc_rows1000000_seed42_run1.txt
+            docs/experiments/e2-results \
+            experiments/002-columnar-encodings/results
       - name: Test evidence validators
         working-directory: interfaces
         run: npm test
