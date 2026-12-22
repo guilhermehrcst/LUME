@@ -96,8 +96,12 @@ function Home(){
   </main>
   <footer className="home-footer lume-footer">
    <Brand wordmark/>
-   <span>Projeto de pesquisa · Código Apache 2.0</span>
-   <a href="https://github.com/guilhermehrcst/LUME">GitHub</a>
+   <nav aria-label="Rodapé institucional">
+    <a href="#publicacoes">Publicações</a>
+    <a href={sourceUrl('README.md')}>Documentação</a>
+    <a href="https://github.com/guilhermehrcst/LUME">GitHub</a>
+    <a href={sourceUrl('LICENSE')}>Apache 2.0</a>
+   </nav>
   </footer>
  </>
 }
