@@ -2,6 +2,7 @@
 .lume-home,
 .lume-footer {
   --lume-gutter: clamp(1.5rem, 6.25vw, 7rem);
+  --lume-black: #08090a;
 }
 
 .home-header.lume-nav {
@@ -55,7 +56,7 @@
 }
 
 .lume-home {
-  background: #0c0e10;
+  background: var(--lume-black);
   color: #fff;
   font-family: "Figtree", Arial, sans-serif;
 }
@@ -75,37 +76,67 @@
   overflow: hidden;
 }
 
-.lume-scene-image,
-.lume-scene:has(.lume-scene-image)::before {
+/* Full-bleed photograph. Its edges fade into the page so scenes join softly. */
+.lume-scene-media {
   position: absolute;
   inset: 0;
+  z-index: -1;
+}
+
+.lume-scene-media img {
+  display: block;
   width: 100%;
   height: 100%;
-}
-
-.lume-scene-image {
-  z-index: -2;
-  display: block;
   object-fit: cover;
+  object-position: var(--focus, center);
 }
 
-.lume-scene:has(.lume-scene-image)::before {
-  z-index: -1;
+.lume-scene-media::after {
+  position: absolute;
+  inset: 0;
   content: "";
+  background:
+    linear-gradient(180deg, var(--lume-black) 0, transparent 18%, transparent 55%, #08090ab8 80%, var(--lume-black) 100%),
+    linear-gradient(var(--shade-side, 90deg), #08090ae6 0, #08090a99 32%, transparent 68%);
+}
+
+.lume-scene-media small {
+  position: absolute;
+  z-index: 1;
+  right: var(--lume-gutter);
+  bottom: 1rem;
+  padding: .15rem .45rem;
+  border-radius: .2rem;
+  background: #08090acc;
+  color: #c9ccce;
+  font-size: .75rem;
+}
+
+.lume-right {
+  --shade-side: 270deg;
+  justify-items: end;
+}
+
+.lume-right .lume-scene-media small {
+  right: auto;
+  left: var(--lume-gutter);
 }
 
 .lume-scene-copy {
-  max-width: 39rem;
+  width: 100%;
+  max-width: 34rem;
 }
 
 .lume-scene h1,
 .lume-scene h2 {
   max-width: 13ch;
+  color: #fff;
   font-size: clamp(2.65rem, 6vw, 6rem);
   font-weight: 500;
-  letter-spacing: -.062em;
-  line-height: 1;
+  letter-spacing: -.045em;
+  line-height: 1.02;
   text-wrap: balance;
+  text-shadow: 0 1px 24px #000a;
 }
 
 .lume-scene h2 {
@@ -115,22 +146,20 @@
 .lume-scene p {
   max-width: 38ch;
   margin-block: 1.15rem 1.5rem;
-  color: #edeeef;
+  color: #f1f2f3;
   font-size: clamp(1rem, 1.4vw, 1.2rem);
   line-height: 1.55;
+  text-shadow: 0 1px 12px #000c;
 }
 
 .lume-hero {
-  background: #151413;
   min-height: 100vh;
   min-height: 100svh;
   padding-top: 9rem;
 }
 
-.lume-hero::before {
-  background: linear-gradient(180deg, #0a0b0cdd, transparent 28%, #08090bab 75%, #08090bee),
-              linear-gradient(90deg, #08090b99, transparent 80%);
-}
+.lume-hero .lume-scene-copy { max-width: 46rem; }
+.lume-hero h1 { max-width: 15ch; }
 
 .lume-hero .lume-action {
   border-color: #fff;
@@ -142,37 +171,34 @@
   background: #dedede;
 }
 
-.lume-data {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1rem, 5vw, 6rem);
-  background: #000;
+.lume-hero { --focus: 55% center; }
+.lume-data { --focus: center; }
+.lume-experiment { --focus: 62% center; }
+.lume-energy { --focus: 48% center; }
+.lume-water { --focus: 35% center; }
+
+/* The racks and the aerial view are bright: they need a deeper shade. */
+.lume-energy .lume-scene-media::after,
+.lume-water .lume-scene-media::after {
+  background:
+    linear-gradient(180deg, var(--lume-black) 0, transparent 20%, transparent 40%, #08090acc 74%, var(--lume-black) 100%),
+    linear-gradient(var(--shade-side, 90deg), #08090af2 0, #08090ac4 36%, transparent 70%);
 }
 
-.lume-data img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.lume-experiment {
-  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
-  align-items: end;
-  gap: clamp(2rem, 9vw, 10rem);
-  background: #2c1b13;
-}
-
-.lume-experiment::before {
-  background: linear-gradient(0deg, #0e0907ee, #110b0866 70%),
-              linear-gradient(90deg, #0d0908b0, transparent);
+/* The cooling towers sit behind the text: keep them recognisable. */
+.lume-water .lume-scene-media::after {
+  background:
+    linear-gradient(180deg, var(--lume-black) 0, transparent 18%, transparent 55%, #08090a99 80%, var(--lume-black) 100%),
+    linear-gradient(var(--shade-side, 90deg), #08090ad1 0, #08090a8c 34%, transparent 62%);
 }
 
 .lume-layout-example {
-  margin: 0;
-  padding: 1.3rem;
+  max-width: 26rem;
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.2rem;
   border: 1px solid #ffffff40;
-  border-radius: .5rem;
-  background: #181311ed;
+  border-radius: .3rem;
+  background: #101113e6;
 }
 
 .lume-layout-example figcaption {
@@ -182,8 +208,8 @@
 
 .lume-layout-example dl {
   display: grid;
-  gap: .7rem;
-  margin: 1rem 0 0;
+  gap: .6rem;
+  margin: .8rem 0 0;
 }
 
 .lume-layout-example dd {
@@ -194,7 +220,7 @@
 }
 
 .lume-layout-example dt {
-  color: #ddcec6;
+  color: #d3d6d9;
   font-size: .8rem;
 }
 
@@ -204,33 +230,6 @@
   border-radius: .18rem;
   background: #ffffff0d;
   font-size: .85rem;
-}
-
-.lume-energy {
-  background: #071717;
-}
-
-.lume-energy .lume-scene-image {
-  object-position: 60% center;
-}
-
-.lume-energy::before {
-  background: linear-gradient(0deg, #071313ef, #07131318 85%),
-              linear-gradient(90deg, #071313b3, transparent 85%);
-}
-
-.lume-water {
-  justify-items: end;
-  background: #0a1821;
-}
-
-.lume-water .lume-scene-image {
-  object-position: 32% center;
-}
-
-.lume-water::before {
-  background: linear-gradient(0deg, #07131be6, #07131b12 75%),
-              linear-gradient(270deg, #07131bbd, transparent 85%);
 }
 
 .lume-research-index {
@@ -317,41 +316,54 @@
 }
 
 @media (max-width: 730px) {
-  .lume-scene {
-    min-height: 85svh;
-  }
-
-  .lume-hero {
-    min-height: 100svh;
-  }
-
-  .lume-hero .lume-scene-image {
-    object-position: 60% center;
-  }
-
-  .lume-water {
-    justify-items: start;
-  }
-
-  .lume-experiment .lume-scene-image {
-    object-position: 35% center;
-  }
-
-  .lume-data,
-  .lume-experiment,
   .lume-research-index {
     grid-template-columns: 1fr;
   }
+}
 
-  .lume-data,
-  .lume-experiment {
-    align-content: center;
-    gap: 1.8rem;
+/* Portrait screens: a full-height crop would hide most of a 1536 × 800 picture,
+   so the photograph gets a wider frame and the text follows it. */
+@media (orientation: portrait) {
+  .lume-scene,
+  .lume-hero {
+    display: block;
+    min-height: 0;
+    padding: 0 0 clamp(2.5rem, 8vw, 4rem);
   }
 
-  .lume-data img {
-    margin-inline: auto;
-    max-width: 26rem;
+  .lume-scene-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-height: 72svh;
+    width: 100%;
+    z-index: 0;
+  }
+
+  .lume-scene-media::after,
+  .lume-energy .lume-scene-media::after,
+  .lume-water .lume-scene-media::after {
+    background: linear-gradient(180deg, #08090acc 0, transparent 22%, transparent 62%, var(--lume-black) 100%);
+  }
+
+  .lume-scene-media small,
+  .lume-right .lume-scene-media small {
+    right: var(--lume-gutter);
+    left: auto;
+    bottom: 4.5rem;
+  }
+
+  .lume-scene-copy {
+    position: relative;
+    margin-top: -3rem;
+    padding-inline: var(--lume-gutter);
+    max-width: 40rem;
+  }
+}
+
+@media (orientation: portrait) and (min-width: 731px) {
+  .lume-scene-media {
+    aspect-ratio: 1;
+    max-height: 66svh;
   }
 }
 

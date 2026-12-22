@@ -17,6 +17,14 @@ const pubs=[
 function Brand({wordmark=false}:{wordmark?:boolean}){return <a href={homePath} className={wordmark?"brand brand-wordmark":"brand"} aria-label="Lume, início">{!wordmark&&<span className="brand-mark" aria-hidden="true"><i/><i/><i/><i/></span>}lume{!wordmark&&<span className="brand-dot">.</span>}</a>}
 const imageCredits = 'https://github.com/guilhermehrcst/LUME/blob/main/interfaces/IMAGE-PROVENANCE.md';
 
+// Editorial photographs only: none of them records Lume facilities or results.
+function SceneMedia({name,priority=false}:{name:string;priority?:boolean}){
+ return <div className="lume-scene-media">
+  <img src={homePath+'media/home/'+name+'.webp'} alt="" width={1536} height={800} decoding="async" {...(priority?{fetchPriority:'high' as const}:{loading:'lazy' as const})}/>
+  <small>Imagem ilustrativa</small>
+ </div>
+}
+
 function Home(){
  const [menu,setMenu]=useState(false);
  const links = [
@@ -37,15 +45,15 @@ function Home(){
   </header>
   <main className="lume-home">
    <section className="lume-scene lume-hero" aria-labelledby="mission-title">
-    <img className="lume-scene-image" src={homePath+'media/energia-recursos.webp'} alt="" width={1536} height={800} fetchPriority="high"/>
+    <SceneMedia name="abertura-servidor" priority/>
     <div className="lume-scene-copy">
      <h1 id="mission-title">Computação que exige menos recursos</h1>
      <p>O Lume investiga como reduzir o custo de representar, mover e processar dados, preservando a correção dos resultados.</p>
      <a className="lume-action" href="#pesquisa">Conheça a pesquisa <span aria-hidden="true">↓</span></a>
     </div>
    </section>
-   <section className="lume-scene lume-data" id="tecnologia" aria-labelledby="data-title">
-    <img src={homePath+'media/dados-f32.png'} alt="" width={1672} height={941} loading="lazy" decoding="async"/>
+   <section className="lume-scene lume-data lume-right" id="tecnologia" aria-labelledby="data-title">
+    <SceneMedia name="dados-chip"/>
     <div className="lume-scene-copy">
      <h2 id="data-title">Armazenar menos, preservar os dados</h2>
      <p>O Lume Core torna explícitos os tipos, as dimensões e as dependências dos dados para comparar estratégias de execução em CPU.</p>
@@ -53,29 +61,29 @@ function Home(){
     </div>
    </section>
    <section className="lume-scene lume-experiment" id="pesquisa" aria-labelledby="experiment-title">
-    <img className="lume-scene-image" src={homePath+'media/pesquisa-experimental.webp'} alt="" width={1536} height={800} loading="lazy" decoding="async"/>
+    <SceneMedia name="experimento-estacao"/>
     <div className="lume-scene-copy">
      <h2 id="experiment-title">Experimento 002</h2>
      <p>A codificação colunar sem perdas reduziu a ocupação de memória. A varredura mais lenta excedeu o limite definido no estudo.</p>
      <a className="lume-action" href={sourceUrl(memoryReport)}>Ver método e resultados</a>
-    </div>
-    <figure className="lume-layout-example">
+     <figure className="lume-layout-example">
      <figcaption>Os mesmos dados em linhas e em colunas</figcaption>
      <dl>
       <div><dt>Por linha</dt><dd><code>42, 8h</code><code>43, 9h</code><code>44, 9h</code></dd></div>
       <div><dt>Por coluna</dt><dd><code>42, 43, 44</code><code>8h, 9h, 9h</code></dd></div>
      </dl>
     </figure>
+    </div>
    </section>
-   <section className="lume-scene lume-energy" id="energia" aria-labelledby="energy-title">
-    <img className="lume-scene-image" src={homePath+'media/computacao.webp'} alt="" width={1536} height={800} loading="lazy" decoding="async"/>
+   <section className="lume-scene lume-energy lume-right" id="energia" aria-labelledby="energy-title">
+    <SceneMedia name="energia-racks"/>
     <div className="lume-scene-copy">
      <h2 id="energy-title">Energia para computar</h2>
      <p>Quantos joules custa executar a mesma tarefa com diferentes representações dos dados? Queremos medir o custo completo, incluindo codificação e decodificação.</p>
     </div>
    </section>
    <section className="lume-scene lume-water" id="agua" aria-labelledby="water-title">
-    <img className="lume-scene-image" src={homePath+'media/agua-refrigeracao.webp'} alt="" width={1536} height={768} loading="lazy" decoding="async"/>
+    <SceneMedia name="agua-instalacao"/>
     <div className="lume-scene-copy">
      <h2 id="water-title">Água para resfriar</h2>
      <p>Quanto de água a refrigeração da infraestrutura consome? Queremos investigar esse uso onde houver medição direta e dados sobre as condições de operação.</p>
