@@ -2,7 +2,7 @@
 
 ## Em uso na Home
 
-Imagens ilustrativas: não registram instalações, equipamentos ou resultados do Lume, e a Home as identifica como "Imagem ilustrativa". Arquivos fornecidos por Guilherme Henrique em 22/12/2026, convertidos de JPEG 1536 × 800 para WebP (qualidade 80), sem recorte, filtro ou redimensionamento. Em 22/12/2026, Guilherme Henrique declarou que as cinco imagens foram geradas por IA por ele, numa ferramenta cujos termos permitem este uso, e aprovou a publicação. A ferramenta e os termos não foram informados nem verificados de forma independente; os arquivos só registram edição no Pixelmator Pro.
+Imagens ilustrativas: não registram instalações, equipamentos ou resultados do Lume, e a Home as identifica como "Imagem ilustrativa". Arquivos fornecidos por Guilherme Henrique em 22/12/2026, convertidos de JPEG 1536 × 800 para WebP (qualidade 94) a partir dos arquivos originais, sem recorte, filtro ou redimensionamento. Em 22/12/2026, Guilherme Henrique declarou que as cinco imagens foram geradas por IA por ele, numa ferramenta cujos termos permitem este uso, e aprovou a publicação. A ferramenta e os termos não foram informados nem verificados de forma independente; os arquivos só registram edição no Pixelmator Pro.
 
 | Seção | Asset em `public/media/home/` | Arquivo fornecido | Observação |
 |---|---|---|---|
